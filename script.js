@@ -1,18 +1,17 @@
-const button = document.getElementById('openLetter');
-const letter = document.getElementById('letter');
 
-button.addEventListener('click', () => {
-    const opened = letter.classList.toggle('show');
+const button = document.getElementById("openLetter");
+const letter = document.getElementById("letter");
 
-    button.textContent = opened
-        ? 'Cerrar mi carta'
-        : 'Abrir mi carta';
+button.addEventListener("click", () => {
+    const isOpen = letter.classList.toggle("show");
 
-    if (opened) {
+    button.textContent = isOpen ? "Cerrar" : "Abrir";
+
+    if (isOpen) {
         setTimeout(() => {
             letter.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
+                behavior: "smooth",
+                block: "start"
             });
         }, 300);
     }
